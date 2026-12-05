@@ -7,8 +7,9 @@ The line, against the judge brief's criteria in priority order:
    grievance is the owner talking to his laptop all day while calling
    it work.
 2. The laugh is the point: the comic idea is that the cat sat on the
-   keyboard once and got more done than the owner does all day -- a
-   real joke, not a list of complaints or a stated emotion.
+   keyboard once and got more done than the owner does all day --
+   a reversal of the usual human/cat hierarchy, not a list of
+   complaints or a stated emotion.
 3. Unmistakably feline voice: sitting on the keyboard is the classic
    cat move, and the verdict "Fired." is the cat acting as the boss.
 4. Concrete home-office detail: the laptop and the keyboard are named,
@@ -34,8 +35,12 @@ def main():
     line = LINE
     # Gate validation: 1-130 characters, single line, no control chars.
     assert 1 <= len(line) <= 130, f"line is {len(line)} chars, must be 1-130"
-    assert "\n" not in line and "\r" not in line, "line must be a single line"
-    assert all(ord(c) >= 32 for c in line), "line must not contain control chars"
+    assert "\n" not in line and "\r" not in line, (
+        "line must be a single line (no newline or carriage return)"
+    )
+    assert all(ord(c) >= 32 for c in line), (
+        "line must not contain control characters (code point < 32)"
+    )
     assert line.strip(), "line must not be only whitespace"
 
     try:
